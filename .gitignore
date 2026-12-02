@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets (the Cohere API key is read from an environment variable)
+.env
+
+# Local database and face data created at runtime
+*.db
+
+# OS files
+.DS_Store

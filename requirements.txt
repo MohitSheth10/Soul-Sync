@@ -1,0 +1,14 @@
+opencv-contrib-python
+numpy
+keras
+tensorflow
+cohere
+pyttsx3
+SpeechRecognition
+pyaudio
+keyboard
+pyserial
+pillow
+
+# Only needed for FinalFaceBot(voice_input).py
+face_recognition

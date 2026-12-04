@@ -4,7 +4,7 @@
 
 More by Mohit: [AURA Humanoid](https://github.com/MohitSheth10/Humanoid-Bot) · [Rail-Guard](https://github.com/MohitSheth10/Rail-Guard) · Quorum (code not yet released) · [All projects](https://github.com/MohitSheth10?tab=repositories)
 
-A robot that recognizes who you are, reads how you're feeling from your face, and holds a supportive conversation shaped by your emotion, what you say, and what you've said before. Built for the World Robot Olympiad (Future Innovators), where it won **silver in the online round** and **bronze at regionals**. It's aimed at teens and young adults, where depression rates have been rising.
+A robot that recognizes who you are, reads how you're feeling from your face, and holds a supportive conversation shaped by your emotion, what you say, and what you've said before. Built for the World Robot Olympiad (Future Innovators), where it won **silver in the online round** and **bronze at regionals**. It's aimed at teens and young adults.
 
 ## 👥 Team
 
@@ -21,7 +21,7 @@ I led a team of 3 and wrote the software (800+ lines of Python). My 2 other team
 
 ## 🔍 Features
 
-- 🧑 Custom face recognition model (built under a mentor's guidance) to register new users and recognize returning ones
+- 🧑 Custom face recognition model, which I built myself while learning from a mentor, to register new users and recognize returning ones
 - 😊 Machine learning emotion detection from the webcam, in real time
 - 💬 Conversational AI that responds based on your detected emotion, what you're saying right now, and your past conversations
 - 🌈 Changes the surrounding colors to match the detected emotion
@@ -66,4 +66,4 @@ Python, OpenCV (face recognition), Keras (emotion detection), Cohere (conversati
 
 This started as my WRO project. After the competition, the organizers invited me back to join the event coordination team. I worked with fellow team members to organize and run the event, and collaborated with judges to evaluate 42 of the participating teams, helping troubleshoot issues for participants along the way.
 
-I also gave the WRO closing speech. The judges liked my input enough that the next day I was asked to shadow-judge 12 projects, giving feedback to the judges and learning a lot about how projects are actually graded. I discussed projects with several judges and sat in on the final meeting where the 6 teams qualifying for nationals were decided.
+I also gave the WRO closing speech. The next day I was invited to shadow-judge 12 projects, giving the judges feedback and learning how projects are graded. I discussed projects with several judges and sat in on the final meeting where the 6 teams qualifying for nationals were decided.

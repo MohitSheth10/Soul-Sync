@@ -1,4 +1,5 @@
-# soul_sync_gui.py
+# Soul Sync: emotion-aware counselor bot (no hardware needed).
+# For the version that drives the LED hardware, run soul_sync_hardware.py instead.
 
 import sqlite3
 import speech_recognition as sr
@@ -12,10 +13,10 @@ import numpy as np
 import os
 from keras.models import load_model
 import tkinter as tk
-import serial
 from tkinter import messagebox, ttk, scrolledtext
 from PIL import Image, ImageTk
 import shutil
+from led import NullLED
 # === SETTINGS ===
 dataset_path = 'dataset'
 model_path = 'trainer.yml'
@@ -24,10 +25,16 @@ os.makedirs(dataset_path, exist_ok=True)
 
 # === MODELS & INIT ===
 face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-if not os.path.exists("D:\\coding\\emotion_counselor_bot\\emotion_detection_model.h5"):
-    raise FileNotFoundError("Emotion model not found.")
+# Settings can be changed with environment variables (see README).
+MODEL_FILE = os.environ.get("EMOTION_MODEL_PATH", "emotion_detection_model.h5")
+CAMERA_INDEX = int(os.environ.get("CAMERA_INDEX", "0"))
+led = NullLED()  # soul_sync_hardware.py swaps this for the real LED controller
+
+if os.path.exists(MODEL_FILE):
+    emotion_model = load_model(MODEL_FILE)
 else:
-    emotion_model = load_model("D:\\coding\\emotion_counselor_bot\\emotion_detection_model.h5")
+    emotion_model = None
+    print(f"Emotion model not found at '{MODEL_FILE}'. Running with emotion set to Neutral.")
 emotion_labels = ['Angry', 'Disgust', 'Fear', 'Happy', 'Sad', 'Surprise', 'Neutral']
 recognizer = sr.Recognizer()
 mic = sr.Microphone()
@@ -68,7 +75,7 @@ def speak_text(text):
     # Select Zira voice if available
     voices = engine.getProperty('voices')
     for v in voices:
-        if "zira" in v.name.lower():
+        if "zira" in v.name.lower():  # Windows voice; other systems use their default
             engine.setProperty('voice', v.id)
             break
 
@@ -84,7 +91,7 @@ def speak_text(text):
 
 # === FACE RECOG ===
 def register_face(username):
-    cam = cv2.VideoCapture(1)
+    cam = cv2.VideoCapture(CAMERA_INDEX)
     count = 0
     while True:
         ret, frame = cam.read()
@@ -136,7 +143,7 @@ def recognize_face():
         for line in f:
             label, username = line.strip().split(":")
             labels[int(label)] = username
-    cam = cv2.VideoCapture(1)
+    cam = cv2.VideoCapture(CAMERA_INDEX)
     recognized_username = None
     timeout = time.time() + 10
     while time.time() < timeout:
@@ -162,9 +169,11 @@ def recognize_face():
 
 # === EMOTION ===
 def detect_facial_emotion():
+    if emotion_model is None:
+        return "Neutral"
     emotions_detected = []
     start_time = time.time()
-    cap = cv2.VideoCapture(1)
+    cap = cv2.VideoCapture(CAMERA_INDEX)
     while time.time() - start_time < 5:
         ret, frame = cap.read()
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -569,6 +578,7 @@ class SoulSyncApp:
 
     def detect_emotion(self):
         self.current_emotion = detect_facial_emotion()
+        led.show_emotion(self.current_emotion)
         speak_text(f"You look {self.current_emotion}")
         self.response_box.insert(tk.END, f"Emotion Detected: {self.current_emotion}\n\n")
 
@@ -658,8 +668,13 @@ class SoulSyncApp:
 
 
 # === LAUNCH ===
-if __name__ == '__main__':
+def main():
     root = tk.Tk()
     root.geometry("800x600")
     app = SoulSyncApp(root)
     root.mainloop()
+    led.off()
+
+
+if __name__ == '__main__':
+    main()

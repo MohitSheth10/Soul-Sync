@@ -7,8 +7,10 @@ pyttsx3
 SpeechRecognition
 pyaudio
 keyboard
-pyserial
 pillow
 
 # Only needed for FinalFaceBot(voice_input).py
-face_recognition
+# face_recognition  (needs dlib, which is hard to install; uncomment only for that script)
+
+# Only for the hardware version (soul_sync_hardware.py)
+pyserial

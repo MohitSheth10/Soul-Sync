@@ -90,7 +90,7 @@ On Linux the `keyboard` library needs administrator rights (`sudo`) to read the 
 
 ---
 
-## 🤖 World Robot Olympiad (WRO) involvement
+## World Robot Olympiad (WRO) involvement
 
 <img width="360" height="480" alt="The Soul Sync robot, with its screen showing the Soul Sync interface" src="https://github.com/user-attachments/assets/2f7c8fe5-b3fc-4dde-a5d4-943267378b97" />
 

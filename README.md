@@ -1,12 +1,12 @@
 # Soul Sync: an Emotion Counselor Robot
 
-**A robot that reads your face and responds like a counselor, built for WRO Future Innovators.**
+A robot that reads your face and responds like a counselor, built for WRO Future Innovators.
 
 More by Mohit: [AURA Humanoid](https://github.com/MohitSheth10/Humanoid-Bot) · [Rail-Guard](https://github.com/MohitSheth10/Rail-Guard) · Quorum (code not yet released) · [All projects](https://github.com/MohitSheth10?tab=repositories)
 
-A robot that recognizes who you are, reads how you're feeling from your face, and holds a supportive conversation shaped by your emotion, what you say, and what you've said before. Built for the World Robot Olympiad (Future Innovators), where it won **silver in the online round** and **bronze at regionals**. It's aimed at teens and young adults.
+It recognizes you, reads your mood from your face, and talks with you about how you feel, using what you say now and what you said before. It won silver in the online round and bronze at regionals at the World Robot Olympiad (Future Innovators). It is aimed at teens and young adults.
 
-## 👥 Team
+## Team
 
 I led a team of 3 and wrote the software (800+ lines of Python). My 2 other teammates designed the robot and built the hardware.
 
@@ -14,21 +14,21 @@ I led a team of 3 and wrote the software (800+ lines of Python). My 2 other team
 - Teammate: designer
 - Teammate: builder and hardware lead
 
-## 🏅 Results
+## Results
 
 - WRO Future Innovators: silver, online round
 - WRO Future Innovators: bronze, regionals
 
-## 🔍 Features
+## Features
 
-- 🧑 Custom face recognition model, which I built myself while learning from a mentor, to register new users and recognize returning ones
-- 😊 Machine learning emotion detection from the webcam, in real time
-- 💬 Conversational AI that responds based on your detected emotion, what you're saying right now, and your past conversations
-- 🌈 Changes the surrounding colors to match the detected emotion
-- 🎤 Voice input to confirm the user's name via microphone
-- 🖼️ Tkinter GUI for capturing face images and displaying the conversation
-- 🔁 Automatically updates and saves new face data and conversation history, stored locally
-- 🖨️ Full body is 3D printed and designed by the team
+- A face recognition model I built myself, with help from a mentor, that registers new users and recognizes returning ones
+- Real-time emotion detection from the webcam
+- Conversation that uses your detected emotion, what you say now and your past chats
+- The lights change color to match the emotion
+- Voice input to confirm your name
+- Tkinter GUI for capturing face images and showing the conversation
+- Saves new face data and conversation history locally
+- 3D-printed body designed by the team
 
 ## How it works
 
@@ -36,14 +36,14 @@ I led a team of 3 and wrote the software (800+ lines of Python). My 2 other team
 2. Voice input confirms your name.
 3. The emotion model reads your current emotional state from your expression.
 4. The surrounding colors shift to suit that emotion.
-5. The robot starts a conversation using your emotion, your live input, and your stored history, offering support, asking questions, or just talking through how you're feeling.
+5. The robot starts a conversation using your emotion, your live input, and your stored history, offering support or asking questions.
 6. All of this runs through a Tkinter GUI, which handles the face capture and displays the chat.
 
-## 🛠 Built With
+## Built with
 
 Python, OpenCV (face recognition), Keras (emotion detection), Cohere (conversational AI), SQLite (conversation history), Tkinter (interface), SpeechRecognition and pyttsx3 (voice in and out).
 
-## ▶️ How to Run
+## How to run
 
 There are two versions of the app. Both use the same code. The only difference is the LEDs.
 
@@ -82,7 +82,7 @@ On Linux the `keyboard` library needs administrator rights (`sudo`) to read the 
 
 `FinalFaceBot(voice_input).py` is a separate program that handles face registration and voice name confirmation.
 
-## ⚠️ Known Limitations
+## Known limitations
 
 - Responses can run long. Trimming them is a work in progress.
 - The emotion model file is not included in this repo.
